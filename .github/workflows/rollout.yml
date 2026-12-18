@@ -1,0 +1,28 @@
+name: rollout
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      wave:
+        description: wave number to apply
+        required: true
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  plan:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform -chdir=terraform init -backend=false && terraform -chdir=terraform validate
+  apply:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: production        # required reviewers gate each wave
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "apply wave ${{ inputs.wave }} (see fleet.waves for the plan)"
