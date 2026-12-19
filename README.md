@@ -1,6 +1,6 @@
 # Automated Infrastructure-as-Code & GitOps Fleet Rollout System
 
-> **New here? Start with the [step-by-step guide](docs/STEP-BY-STEP.md).** It walks through prerequisites, setup, building each component, deploying, verifying, troubleshooting and adapting the project to your own.
+> **New here? Start with the [step-by-step guide](docs/STEP-BY-STEP.md)** and the **[hands-on walkthrough](docs/WALKTHROUGH.md).** The guide walks through prerequisites, setup, building each component, deploying, verifying, troubleshooting and adapting the project to your own.
 
 Roll changes across dev, staging and prod fleets in waves with drift detection, blast-radius limits and alert suppression during rollouts.
 
